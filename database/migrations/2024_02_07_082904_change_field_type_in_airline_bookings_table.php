@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('airline_bookings', function (Blueprint $table) {
-            $table->string('markup_type')->nullable()->change();
+            $table->string('markup_type')->nullable()->default('0.00')->change();
         });
     }
 

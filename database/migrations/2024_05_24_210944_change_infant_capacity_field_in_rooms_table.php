@@ -14,9 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::table('rooms', function (Blueprint $table) {
-            $table->integer('infant_capacity')->default(0)->change();
-            $table->integer('child_capacity')->default(0)->change();
-            $table->integer('adult_capacity')->default(0)->change();
+            $table->integer('infant_capacity')->nullable()->default(0)->change();
+            $table->integer('child_capacity')->nullable()->default(0)->change();
+            $table->integer('adult_capacity')->nullable()->default(0)->change();
             $table->dropColumn('adult_enabled');
             $table->dropColumn('child_enabled');
             $table->dropColumn('infant_enabled');

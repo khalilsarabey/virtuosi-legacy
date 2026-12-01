@@ -16,11 +16,11 @@ return new class extends Migration
         Schema::create('pricings', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->timestamps();
-            $table->unsignedDecimal('selling_commission')->nullable()->default(0);
-            $table->unsignedDecimal('selling_service_fee')->nullable()->default(0);
+            $table->decimal('selling_commission')->unsigned()->nullable()->default(0);
+            $table->decimal('selling_service_fee')->unsigned()->nullable()->default(0);
             $table->decimal('selling_fixed_fee')->nullable()->default(0);
-            $table->unsignedDecimal('net_commission')->nullable()->default(0);
-            $table->unsignedDecimal('net_service_fee')->nullable()->default(0);
+            $table->decimal('net_commission')->unsigned()->nullable()->default(0);
+            $table->decimal('net_service_fee')->unsigned()->nullable()->default(0);
             $table->text('agency_remark')->nullable();
             $table->text('fare_remark')->nullable();
             $table->unsignedBigInteger('user_id')->nullable()->index('pricings_user_id_foreign');

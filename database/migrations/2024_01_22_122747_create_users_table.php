@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('locale')->nullable();
             $table->string('type')->nullable();
             $table->integer('restricted')->nullable();
-            $table->unsignedDecimal('balance', 15)->nullable();
+            $table->decimal('balance', 15)->unsigned()->nullable();
             $table->integer('is_approved')->nullable();
             $table->integer('active')->nullable();
             $table->timestamps();
